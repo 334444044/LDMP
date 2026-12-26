@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卤蛋资讯站 · 卤蛋播放器</title>
+<!--
+设计判断（general-editorial）：
+1. 视觉锚点：蓝白——深海的靛蓝与纸面的净白，冷静克制的官方感，全页只服务这一个锚点。
+2. 主色相来源：取自深海的靛蓝（#1B3A6B 一族），底色由它向浅推开。
+3. 色系：靛蓝深色 #1B3A6B / 主蓝 #2E5FA3 / 浅蓝 #E3ECF7 / 近白冷底 #F7FAFD，强调色用最深靛蓝。
+4. 底色节奏：主底 #F7FAFD 用于全页；换底 #E3ECF7（主色相相邻明度）用于下载区与尾声。
+5. 封面：无图封面，超尺度标题锁合——「卤蛋资讯站」五字以 64px 大字开场，标题内「资讯」二字用主蓝强调，开场句紧贴其下；无任何装饰图形。
+6. 编辑标记：不使用图形标记，仅以眉标字距与细线定位章节。
+-->
+<style>
+  :root{
+    --ink:#1C2A3D;
+    --deep:#1B3A6B;
+    --blue:#2E5FA3;
+    --blue-soft:#E3ECF7;
+    --paper:#F7FAFD;
+    --line:rgba(27,58,107,.25);
+    color-scheme: light;
+  }
+  html{background-color:var(--paper);}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:16px;
+    line-height:1.75;
+  }
+  .wrap{padding-left:22px;padding-right:22px;max-width:640px;margin:0 auto;box-sizing:border-box;}
+  h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;color:var(--deep);}
+
+  /* 封面 */
+  .cover{padding-top:64px;padding-bottom:8px;}
+  .kicker{
+    font-size:12px;letter-spacing:.25em;color:var(--blue);
+    font-family:"PingFang SC",sans-serif;margin:0 0 18px;
+    white-space:nowrap;
+  }
+  .cover h1{
+    margin:0;
+    font-size:clamp(40px, 14.5vw, 64px);
+    line-height:1.12;letter-spacing:.02em;
+    font-weight:700;white-space:nowrap;
+  }
+  .cover h1 em{font-style:normal;color:var(--blue);}
+  .cover .lede{margin:20px 0 0;font-size:17px;color:var(--deep);max-width:22em;}
+  @media (prefers-reduced-motion: no-preference){
+    .cover .kicker,.cover h1,.cover .lede{animation:rise .9s ease both;}
+    .cover h1{animation-delay:.12s}
+    .cover .lede{animation-delay:.24s}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+
+  /* 章节 */
+  section{padding-top:52px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.3em;color:var(--blue);
+    font-family:"PingFang SC",sans-serif;margin:0 0 10px;
+  }
+  section h2{margin:0 0 18px;font-size:30px;line-height:1.3;font-weight:700;}
+  p{margin:0 0 14px;}
+
+  /* 下载区（换底通栏） */
+  .band{
+    background:var(--blue-soft);
+    padding-left:22px;padding-right:22px;
+    margin-top:52px;padding-top:44px;padding-bottom:40px;
+  }
+  .band-inner{max-width:640px;margin:0 auto;}
+  .ver-row{display:grid;grid-template-columns:7em minmax(0,1fr);column-gap:14px;border-top:1px solid var(--line);}
+  .ver-row div{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  .ver-row .k{color:var(--deep);}
+  .ver-row .v{font-variant-numeric:tabular-nums;}
+  .btn{
+    display:inline-block;margin-top:26px;
+    background:var(--deep);color:#F7FAFD;
+    font-size:17px;font-weight:600;text-decoration:none;
+    padding:14px 34px;border-radius:6px;
+    font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.08em;
+  }
+  .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .btn-note{margin-top:12px;font-size:13px;color:var(--deep);}
+
+  /* 功能清单 */
+  ul.feats{list-style:none;margin:0;padding:0;}
+  ul.feats li{
+    padding:11px 0 11px 1.2em;border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  ul.feats li::before{content:"·";color:var(--blue);font-weight:700;position:absolute;left:0;}
+  ul.feats li b{font-weight:600;color:var(--deep);}
+
+  /* 时间线（圆点+竖线轨） */
+  .rail{list-style:none;margin:0;padding:0;--title-size:17px;--title-lh:1.35;--dot:12px;
+    --dot-top:calc((var(--title-size) * var(--title-lh) - var(--dot)) / 2);
+    --dot-center:calc(var(--dot-top) + var(--dot) / 2);}
+  .rail-item{display:grid;grid-template-columns:12px 1fr;column-gap:14px;align-items:stretch;}
+  .rail-mark{position:relative;width:12px;}
+  .rail-mark::before{content:"";position:absolute;left:50%;transform:translateX(-50%);
+    top:var(--dot-center);bottom:calc(-1 * var(--dot-center));width:2px;
+    background:currentColor;opacity:.45;z-index:0;}
+  .rail-item:last-child .rail-mark::before{display:none;}
+  .rail-dot{position:relative;z-index:1;display:block;width:var(--dot);height:var(--dot);
+    margin-top:var(--dot-top);border-radius:50%;background:currentColor;}
+  .rail-body{padding-bottom:22px;}
+  .rail-item:last-child .rail-body{padding-bottom:0;}
+  .rail-body h3{margin:0 0 6px;font-size:var(--title-size);line-height:var(--title-lh);}
+  .rail-body p{margin:0;font-size:15px;}
+  .rail-body time{color:var(--blue);font-variant-numeric:tabular-nums;}
+
+  /* 链接 */
+  a{text-decoration-color:var(--blue);text-underline-offset:3px;color:var(--deep);}
+
+  /* 尾声（换底通栏） */
+  .outro{
+    background:var(--blue-soft);
+    padding-left:22px;padding-right:22px;
+    margin-top:52px;padding-top:40px;padding-bottom:48px;
+  }
+  .outro-inner{max-width:640px;margin:0 auto;}
+  .outro p{font-size:15px;}
+  footer{padding:26px 22px 40px;font-size:13px;color:var(--deep);}
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<header class="cover">
+  <div class="wrap">
+    <p class="kicker">LUDAN PLAYER · 官方资讯站</p>
+    <h1>卤蛋<em>资讯</em>站</h1>
+    <p class="lede">一个自己动手做的安卓视频播放器，从这里下载最新版本。</p>
+  </div>
+</header>
+
+<section id="download" class="band" style="margin-top:44px;">
+  <div class="band-inner">
+    <p class="eyebrow">DOWNLOAD · 下载</p>
+    <h2>获取卤蛋播放器</h2>
+    <div class="ver-row">
+      <div class="k">当前版本</div><div class="v">3.8</div>
+      <div class="k">内部版本号</div><div class="v">8</div>
+      <div class="k">更新日期</div><div class="v"><time datetime="2026-11-19">2026年11月19日</time></div>
+      <div class="k">安装包大小</div><div class="v">约 5 MB</div>
+      <div class="k">系统要求</div><div class="v">Android 5.0 及以上</div>
+    </div>
+    <a class="btn" href="https://cdn.jsdelivr.net/gh/334444044/LDMP@main/%E5%8D%A4%E8%9B%8B%E6%92%AD%E6%94%BE%E5%99%A8_3.8.apk">下载安装包</a>
+    <p class="btn-note">点击直接下载安装包。安装时如提示「未知来源」，允许一次即可。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">FEATURES · 功能</p>
+    <h2>它能做什么</h2>
+    <ul class="feats">
+      <li><b>视频播放</b>——ExoPlayer 内核，本地视频流畅播放，支持小窗与画面比例调节</li>
+      <li><b>开屏动画</b>——自制开场视频，有仪式感</li>
+      <li><b>WiFi 传输</b>——同一网络下电脑直传视频、图片，不用数据线</li>
+      <li><b>文件浏览</b>——应用内浏览文件、查看图片、直接下载</li>
+      <li><b>一键截图</b>——播放本地视频时随手截取画面</li>
+      <li><b>定时关闭</b>——睡前看片不怕忘关</li>
+      <li><b>主题颜色切换</b>——多种配色随心换</li>
+      <li><b>中英双语</b>——界面语言可切换，也能跟随系统</li>
+      <li><b>检查更新</b>——应用内一键检查新版本</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">CHANGELOG · 更新记录</p>
+    <h2>版本足迹</h2>
+    <ol class="rail">
+      <li class="rail-item">
+        <div class="rail-mark" aria-hidden="true"><span class="rail-dot"></span></div>
+        <div class="rail-body">
+          <h3><time datetime="2026-11-19">2026年11月19日</time> · 3.8（内部版本号 8）</h3>
+          <p>当前公开发布的版本，功能完整，运行稳定。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">SOURCE · 源码</p>
+    <h2>仓库与备份</h2>
+    <p>卤蛋播放器由作者独立开发，更新文件与安装包托管在代码仓库中：</p>
+    <ul class="feats">
+      <li><b>主仓库</b>——<a href="https://gitcode.com/ludan-player/update.txt">GitCode · ludan-player</a>（安装包与更新文件）</li>
+      <li><b>备份仓库</b>——<a href="https://github.com/334444044/LDMP">GitHub · LDMP</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="outro-inner">
+    <p class="eyebrow">NOTES · 说明</p>
+    <h2>几句实话</h2>
+    <p>这是一个业余时间做的小项目，免费、无广告、不收集任何个人信息。应用内的「检查更新」会自动提示新版本，也可以随时回到本页面下载。</p>
+    <p>如果下载或使用中遇到问题，欢迎通过资讯站反馈。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="padding-left:0;padding-right:0;">
+    卤蛋资讯站 · 卤蛋播放器官方页面 · 由作者维护
+  </div>
+</footer>
+
+</body>
+</html>
